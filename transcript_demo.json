@@ -1,0 +1,4 @@
+[
+  { "role": "customer", "content": "Hello, I want to cancel my subscription." },
+  { "role": "agent", "content": "I'm sorry to hear that. I can help you with that." }
+]

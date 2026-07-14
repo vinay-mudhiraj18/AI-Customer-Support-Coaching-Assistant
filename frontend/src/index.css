@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0E0F13;
+    color: #F2F1ED;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0E0F13;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262832;
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #32343f;
+  }
+
+  ::selection {
+    background: rgba(201, 163, 78, 0.2);
+    color: #F2F1ED;
+  }
+}
+
+@layer components {
+  /* Base card */
+  .card {
+    background-color: #181A21;
+    border: 1px solid #262832;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Glass card — alias */
+  .glass-card {
+    @apply card;
+  }
+
+  /* Insight card left edge variants */
+  .insight-card {
+    @apply card relative overflow-hidden;
+  }
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 10px 0 0 10px;
+  }
+  .insight-card-purple::before{ background-color: #A855F7; }
+  .insight-card-green::before { background-color: #3E8E7E; }
+  .insight-card-copper::before{ background-color: #C97B4A; }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1e2028 25%,
+      #262832 50%,
+      #1e2028 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  /* Badge base */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-purple  { @apply badge; background: rgba(168,85,247,0.12); color: #A855F7; border: 1px solid rgba(168,85,247,0.25); }
+  .badge-green   { @apply badge; background: #0E0F13; color: #4dab99; border: 1px solid #262832; }
+  .badge-copper  { @apply badge; background: #0E0F13; color: #e09268; border: 1px solid #262832; }
+  .badge-gray    { @apply badge; background: #0E0F13; color: #8B8D96; border: 1px solid #262832; }
+
+  /* Legacy badge names mapped to new palette (plain CSS, no @apply to avoid circular deps) */
+  .badge-red    { @apply badge; background: #0E0F13; color: #e09268; border: 1px solid #262832; }
+  .badge-yellow { @apply badge; background: rgba(168,85,247,0.12); color: #A855F7; border: 1px solid rgba(168,85,247,0.25); }
+  .badge-blue   { @apply badge; background: #0E0F13; color: #4dab99; border: 1px solid #262832; }
+  .badge-gold   { @apply badge; background: rgba(168,85,247,0.12); color: #A855F7; border: 1px solid rgba(168,85,247,0.25); }
+
+  /* Input base */
+  .input {
+    @apply w-full px-4 py-3 rounded-[10px] text-sm text-ink-primary placeholder-ink-secondary
+           bg-surface-950 border border-edge focus:outline-none focus:border-purple
+           transition-colors duration-150;
+  }
+
+  /* Select */
+  .select {
+    @apply input appearance-none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .font-mono-num {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
