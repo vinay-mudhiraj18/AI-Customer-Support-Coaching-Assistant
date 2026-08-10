@@ -8,7 +8,7 @@ from loguru import logger
 
 from prompts.knowledge_prompt import build_knowledge_prompt
 from rag.retriever import KnowledgeRetriever
-from schemas.agent_schema import KnowledgeOutput
+from schemas.agent_schema import KnowledgeOutput, KnowledgeSnippet
 from services.grok_client import call_grok_structured
 
 
@@ -68,21 +68,33 @@ class KnowledgeAgent:
                 context_summary="No relevant knowledge base content found.",
             )
 
-        system_prompt, user_prompt = build_knowledge_prompt(
-            customer_message=customer_message,
-            retrieved_chunks=chunks,
-        )
-
-        result = await call_grok_structured(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            schema_class=KnowledgeOutput,
-            temperature=0.1,
-            max_tokens=800,
-        )
+        snippets = []
+        for chunk in chunks:
+            # Map ChromaDB chunk directly to KnowledgeSnippet without needing LLM
+            title = chunk.get("metadata", {}).get("title", chunk["source"].split("/")[-1].split(".")[0].title())
+            category = chunk.get("metadata", {}).get("category", "policy")
+            content_preview = chunk["content"][:150] + "..." if len(chunk["content"]) > 150 else chunk["content"]
+            
+            snippets.append(
+                KnowledgeSnippet(
+                    content=chunk["content"],
+                    source=chunk["source"],
+                    document_title=title,
+                    relevance_score=chunk["score"],
+                    category=category,
+                    retrieval_reason="Semantically relevant to the customer's query.",
+                    relevant_section_summary=content_preview,
+                )
+            )
 
         logger.debug(
-            "KnowledgeAgent synthesis complete",
-            snippets=len(result.snippets),
+            "KnowledgeAgent retrieval complete (LLM bypassed)",
+            snippets=len(snippets),
         )
-        return result
+        
+        return KnowledgeOutput(
+            query_used=search_query,
+            snippets=snippets,
+            total_retrieved=len(snippets),
+            context_summary=f"Retrieved {len(snippets)} relevant knowledge snippets from the database based on semantic search."
+        )

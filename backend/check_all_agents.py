@@ -46,7 +46,7 @@ async def test_all_agents():
     
     knowledge_result = await knowledge_agent.retrieve_and_synthesize(
         customer_message=customer_message,
-        intent=intent_result.intent,
+        topic=intent_result.intent,
         top_k=2,
     )
     print("Success! Result:")
@@ -77,8 +77,6 @@ async def test_all_agents():
     escalation_result = await escalation_agent.assess(
         conversation_history=conversation_history,
         customer_message=customer_message,
-        frustration_level=intent_result.frustration_level,
-        sentiment_trend="declining",
         message_count=3,
     )
     print("Success! Result:")

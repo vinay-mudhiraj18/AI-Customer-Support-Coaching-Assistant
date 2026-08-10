@@ -93,8 +93,9 @@ class SummaryAgent:
         snapshots = []
         for i, msg in enumerate(messages):
             if msg.role == "customer" and msg.intent:
+                timestamp = msg.created_at.isoformat() if msg.created_at else "unknown"
                 snapshot = (
-                    f"Message {i + 1} ({msg.role}): "
+                    f"Message {i + 1} ({msg.role}) at {timestamp}: "
                     f"intent={msg.intent}, emotion={msg.emotion}, "
                     f"frustration={msg.frustration_level}/10, "
                     f"sentiment={msg.sentiment_score:.2f}, "

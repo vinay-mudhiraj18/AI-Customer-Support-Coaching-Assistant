@@ -44,9 +44,9 @@ def get_grok_client() -> AsyncOpenAI:
 
 
 @retry(
-    stop=stop_after_attempt(3),
-    wait=wait_exponential(multiplier=1, min=2, max=10),
-    retry=retry_if_exception_type((RateLimitError, APITimeoutError)),
+    stop=stop_after_attempt(2),
+    wait=wait_exponential(multiplier=1, min=1, max=2),
+    retry=retry_if_exception_type((APITimeoutError,)),
     before_sleep=before_sleep_log(logging.getLogger("tenacity"), logging.WARNING),
     reraise=True,
 )

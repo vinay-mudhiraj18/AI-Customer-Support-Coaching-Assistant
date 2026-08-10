@@ -39,6 +39,7 @@ class SessionService:
         )
         self._db.add(session)
         await self._db.flush()
+        await self._db.refresh(session)
 
         logger.info(
             "Session created",
@@ -83,6 +84,7 @@ class SessionService:
         session.status = "closed"
         session.closed_at = utc_now()
         await self._db.flush()
+        await self._db.refresh(session)
 
         logger.info("Session closed", session_id=session_id)
         return session
@@ -131,6 +133,7 @@ class SessionService:
             session.metadata_json = json.dumps(metadata)
 
         await self._db.flush()
+        await self._db.refresh(session)
         return session
 
     async def delete_session(self, session_id: str) -> None:

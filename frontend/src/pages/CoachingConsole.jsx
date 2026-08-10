@@ -117,9 +117,9 @@ const MOCK_FEED = [
 
 const MOCK_MESSAGES = [
   { id: '1', role: 'customer', content: "Hi, I just noticed I was charged twice this month. Once on the 1st and again on the 5th. I need this fixed immediately.", timestamp: new Date(Date.now() - 240000) },
-  { id: '2', role: 'agent',    content: "I completely understand how frustrating that must be. Let me pull up your account right now and look into those charges.", timestamp: new Date(Date.now() - 210000) },
+  { id: '2', role: 'agent', content: "I completely understand how frustrating that must be. Let me pull up your account right now and look into those charges.", timestamp: new Date(Date.now() - 210000) },
   { id: '3', role: 'customer', content: "I've been waiting 10 minutes already. If this isn't sorted out in the next 5 minutes I'm cancelling my subscription.", timestamp: new Date(Date.now() - 180000) },
-  { id: '4', role: 'agent',    content: "I can see both charges clearly on your account — this is a system error on our side and I'm escalating to billing right now. You'll have a refund within 24 hours.", timestamp: new Date(Date.now() - 120000) },
+  { id: '4', role: 'agent', content: "I can see both charges clearly on your account — this is a system error on our side and I'm escalating to billing right now. You'll have a refund within 24 hours.", timestamp: new Date(Date.now() - 120000) },
   { id: '5', role: 'customer', content: "Okay. So I'll see the $49.99 back in my account by tomorrow?", timestamp: new Date(Date.now() - 60000) },
 ]
 
@@ -164,7 +164,7 @@ export default function CoachingConsole() {
     if (session?.metadata_json) {
       try {
         setSessionMeta(JSON.parse(session.metadata_json))
-      } catch (e) {}
+      } catch (e) { }
     }
   }, [session])
 
@@ -195,7 +195,7 @@ export default function CoachingConsole() {
         if (meta.replay_transcript) {
           setReplayTranscript(meta.replay_transcript)
         }
-      } catch (e) {}
+      } catch (e) { }
     }
   }, [session])
 
@@ -311,6 +311,13 @@ export default function CoachingConsole() {
     sendMessage('agent', '', true)
   }, [sendMessage, useMock])
 
+  // Auto-end session when simulator is satisfied
+  useEffect(() => {
+    if (isResolved && !useMock) {
+      handleEndSession()
+    }
+  }, [isResolved, useMock, handleEndSession])
+
   // Change Scenario Control
   const handleTopicChange = useCallback(async (newTopic) => {
     if (useMock) return
@@ -330,11 +337,11 @@ export default function CoachingConsole() {
   // Choose real or mock data
   const mock = MOCK_FEED[mockIdx]
   const displayMessages = (wsMessages?.length > 0 ? wsMessages : null) ?? (useMock ? mockMessages : [])
-  const displayIntent    = intentAnalysis   ?? (useMock ? mock.intent    : null)
-  const displayCoaching  = coaching         ?? (useMock ? mock.coaching  : null)
+  const displayIntent = intentAnalysis ?? (useMock ? mock.intent : null)
+  const displayCoaching = coaching ?? (useMock ? mock.coaching : null)
   const displayKnowledge = knowledgeResults ?? (useMock ? mock.knowledge : null)
-  const displayEscalation= escalation       ?? (useMock ? mock.escalation: null)
-  const escalationLevel  = displayEscalation?.risk_level || 'low'
+  const displayEscalation = escalation ?? (useMock ? mock.escalation : null)
+  const escalationLevel = displayEscalation?.risk_level || 'low'
 
   const isReplay = session?.mode === 'replay'
   const replayDone = replayIndex >= replayTranscript.length && replayTranscript.length > 0
@@ -372,8 +379,8 @@ export default function CoachingConsole() {
                     displayIntent?.sentiment_score > 0.2
                       ? '#4dab99'
                       : displayIntent?.sentiment_score < -0.2
-                      ? '#C97B4A'
-                      : '#8B8D96',
+                        ? '#C97B4A'
+                        : '#8B8D96',
                 }}
               >
                 {displayIntent?.sentiment_label || '—'}

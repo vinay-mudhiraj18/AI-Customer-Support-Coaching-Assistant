@@ -136,29 +136,35 @@ class AgentOrchestrator:
             intent_task, knowledge_task, escalation_task
         )
 
-        # ── Step 3: Coaching (needs intent + knowledge) ────────────────────────
+        # ── Step 3 & 4: Coaching and Simulator run concurrently ────────────────────────
         if status_callback:
             await status_callback("coaching")
 
-        coaching_result: CoachingOutput = await self._coaching_agent.coach(
-            conversation_history=conversation_history,
-            customer_message=customer_message,
-            intent=intent_result.intent,
-            emotion=intent_result.emotion,
-            frustration_level=intent_result.frustration_level,
-            knowledge_output=knowledge_result,
-            agent_last_message=agent_last_message,
+        coaching_task = asyncio.create_task(
+            self._coaching_agent.coach(
+                conversation_history=conversation_history,
+                customer_message=customer_message,
+                intent=intent_result.intent,
+                emotion=intent_result.emotion,
+                frustration_level=intent_result.frustration_level,
+                knowledge_output=knowledge_result,
+                agent_last_message=agent_last_message,
+            )
         )
 
-        # ── Step 4: Simulator (optional, only in simulator mode) ──────────────
-        simulator_result: Optional[SimulatorOutput] = None
+        simulator_task = None
         if request_simulator and persona and topic:
-            simulator_result = await self._simulator_agent.generate_message(
-                persona=persona,
-                topic=topic,
-                emotion_state=intent_result.emotion,
-                conversation_history=conversation_history,
+            simulator_task = asyncio.create_task(
+                self._simulator_agent.generate_message(
+                    persona=persona,
+                    topic=topic,
+                    emotion_state=intent_result.emotion,
+                    conversation_history=conversation_history,
+                )
             )
+
+        coaching_result: CoachingOutput = await coaching_task
+        simulator_result: Optional[SimulatorOutput] = await simulator_task if simulator_task else None
 
         logger.info(
             "Orchestrator pipeline complete",

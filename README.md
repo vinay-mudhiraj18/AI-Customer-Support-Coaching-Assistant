@@ -17,7 +17,7 @@ An enterprise-grade AI-powered coaching assistant that helps customer support ag
 |-------|-----------|
 | Frontend | React + Vite + Tailwind CSS |
 | Backend | FastAPI (Python) |
-| AI | Grok API (xAI) |
+| AI | Grok API (xAI) / Groq API |
 | RAG | LangChain + ChromaDB |
 | Embeddings | sentence-transformers |
 | Database | SQLite + SQLAlchemy |
@@ -25,7 +25,7 @@ An enterprise-grade AI-powered coaching assistant that helps customer support ag
 
 ## Project Structure
 
-```
+```text
 ai-csca/
 ├── backend/          # FastAPI backend
 │   ├── agents/       # 6 independent AI agents
@@ -52,30 +52,67 @@ ai-csca/
         └── utils/      # Formatters & constants
 ```
 
+## Requirements
+
+- Python 3.11+
+- Node.js 18+
+- Grok or Groq API Key
+
 ## Quick Start
 
 ### Backend
+
+1. Navigate to the backend directory and set up the virtual environment:
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate      # Windows
+.venv\Scripts\activate      # Windows (Use `source .venv/bin/activate` on Mac/Linux)
+```
+
+2. Install dependencies:
+```bash
 pip install -r requirements.txt
-cp .env.example .env        # Fill in your keys
+```
+
+3. Set up environment variables. Copy `.env.example` to `.env` and fill in your keys:
+```bash
+cp .env.example .env
+```
+Example `.env`:
+```env
+GROK_API_KEY=your_key_here
+GROK_BASE_URL=https://api.groq.com/openai/v1
+GROK_MODEL=llama-3.3-70b-versatile
+```
+
+4. Initialize the database and run the server:
+```bash
 python -m database.init_db
 uvicorn main:app --reload --port 8000
 ```
 
 ### Frontend
+
+1. Navigate to the frontend directory and install dependencies:
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local  # Fill in backend URL
-npm run dev
 ```
 
-## Environment Variables
+2. Set up environment variables. Copy `.env.example` to `.env.local`:
+```bash
+cp .env.example .env.local
+```
+Example `.env.local`:
+```env
+VITE_API_URL=http://localhost:8000/api/v1
+VITE_WS_URL=ws://localhost:8000/ws
+```
 
-See `backend/.env.example` and `frontend/.env.example` for required variables.
+3. Start the development server:
+```bash
+npm run dev
+```
 
 ## Architecture
 
