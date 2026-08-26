@@ -1,4 +1,6 @@
 import { Outlet, Link, useLocation } from 'react-router-dom'
+import { useContext } from 'react'
+import { AuthContext } from '@/context/AuthContext'
 import { APP_NAME } from '@/utils/constants'
 
 const navLinks = [
@@ -10,6 +12,7 @@ const navLinks = [
 
 export default function MainLayout() {
   const location = useLocation()
+  const { user, logout } = useContext(AuthContext)
 
   return (
     <div className="min-h-screen flex flex-col" style={{ background: '#0E0F13' }}>
@@ -46,6 +49,21 @@ export default function MainLayout() {
                 </Link>
               )
             })}
+            {user ? (
+              <button
+                onClick={logout}
+                className="ml-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-ink-secondary hover:text-ink-primary hover:bg-surface-800"
+              >
+                Log Out
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className="ml-2 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-ink-secondary hover:text-ink-primary hover:bg-surface-800"
+              >
+                Log In
+              </Link>
+            )}
             <Link
               to="/configure"
               className="ml-2 px-4 py-2 rounded-lg text-sm font-semibold transition-colors"

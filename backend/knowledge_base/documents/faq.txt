@@ -1,0 +1,25 @@
+FREQUENTLY ASKED QUESTIONS — TechCorp Support
+
+Q: How do I reset my password?
+A: Go to the login page and click "Forgot Password". Enter your registered email address. You will receive a password reset link within 5 minutes. Check your spam folder if you do not see it.
+
+Q: How do I upgrade my subscription plan?
+A: Log into your account, go to Settings > Billing > Change Plan. Select your new plan and confirm payment. The upgrade takes effect immediately and you are billed pro-rata.
+
+Q: Can I use the product on multiple devices?
+A: Yes. Your subscription allows up to 5 simultaneous devices. You can manage your active devices under Settings > Devices.
+
+Q: How do I cancel my subscription?
+A: Go to Settings > Billing > Cancel Subscription. Cancellations take effect at the end of the current billing period. Your data is retained for 30 days post-cancellation.
+
+Q: What payment methods do you accept?
+A: We accept Visa, MasterCard, American Express, PayPal, and bank transfers for annual plans.
+
+Q: How do I export my data?
+A: Go to Settings > Data > Export. You can export in CSV, JSON, or PDF format. Large exports may take up to 10 minutes.
+
+Q: Is there a free trial?
+A: Yes, we offer a 14-day free trial with full access to all features. No credit card is required.
+
+Q: How do I contact support?
+A: You can reach us via live chat (available 24/7), email at support@techcorp.com, or phone at 1-800-TECHCORP (Mon-Fri, 9am-6pm EST).

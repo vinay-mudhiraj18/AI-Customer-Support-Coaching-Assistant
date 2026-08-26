@@ -22,7 +22,7 @@ class SessionService:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
 
-    async def create_session(self, payload: SessionCreateRequest) -> SessionModel:
+    async def create_session(self, payload: SessionCreateRequest, user_id: str) -> SessionModel:
         """Create and persist a new coaching session."""
         metadata = {}
         if payload.mode.value == "simulator" and payload.difficulty:
@@ -36,6 +36,7 @@ class SessionService:
             customer_persona=payload.customer_persona.value if payload.customer_persona else None,
             topic=payload.topic,
             metadata_json=json.dumps(metadata) if metadata else None,
+            user_id=user_id,
         )
         self._db.add(session)
         await self._db.flush()
@@ -49,10 +50,10 @@ class SessionService:
         )
         return session
 
-    async def get_session(self, session_id: str) -> SessionModel:
-        """Retrieve a session by ID. Raises SessionNotFoundException if missing."""
+    async def get_session(self, session_id: str, user_id: str) -> SessionModel:
+        """Retrieve a session by ID for a specific user. Raises SessionNotFoundException if missing."""
         result = await self._db.execute(
-            select(SessionModel).where(SessionModel.id == session_id)
+            select(SessionModel).where(SessionModel.id == session_id, SessionModel.user_id == user_id)
         )
         session = result.scalar_one_or_none()
         if not session:
@@ -60,14 +61,15 @@ class SessionService:
         return session
 
     async def list_sessions(
-        self, limit: int = 20, offset: int = 0
+        self, user_id: str, limit: int = 20, offset: int = 0
     ) -> tuple[List[SessionModel], int]:
-        """Return paginated sessions, most recent first."""
-        count_result = await self._db.execute(select(SessionModel))
+        """Return paginated sessions for a user, most recent first."""
+        count_result = await self._db.execute(select(SessionModel).where(SessionModel.user_id == user_id))
         total = len(count_result.scalars().all())
 
         result = await self._db.execute(
             select(SessionModel)
+            .where(SessionModel.user_id == user_id)
             .order_by(desc(SessionModel.created_at))
             .limit(limit)
             .offset(offset)
@@ -75,9 +77,9 @@ class SessionService:
         sessions = result.scalars().all()
         return list(sessions), total
 
-    async def close_session(self, session_id: str) -> SessionModel:
+    async def close_session(self, session_id: str, user_id: str) -> SessionModel:
         """Mark a session as closed."""
-        session = await self.get_session(session_id)
+        session = await self.get_session(session_id, user_id)
         if session.status == "closed":
             raise SessionAlreadyClosedException(session_id)
 
@@ -89,9 +91,9 @@ class SessionService:
         logger.info("Session closed", session_id=session_id)
         return session
 
-    async def upload_replay_transcript(self, session_id: str, payload) -> SessionModel:
+    async def upload_replay_transcript(self, session_id: str, user_id: str, payload) -> SessionModel:
         """Upload a transcript to a replay session."""
-        session = await self.get_session(session_id)
+        session = await self.get_session(session_id, user_id)
         if session.mode != "replay":
             raise ValueError("Only replay sessions can accept transcripts")
         
@@ -107,10 +109,10 @@ class SessionService:
         return session
 
     async def update_session(
-        self, session_id: str, payload: SessionUpdateRequest
+        self, session_id: str, user_id: str, payload: SessionUpdateRequest
     ) -> SessionModel:
         """Update mutable session fields."""
-        session = await self.get_session(session_id)
+        session = await self.get_session(session_id, user_id)
 
         if payload.status:
             session.status = payload.status.value
@@ -136,16 +138,16 @@ class SessionService:
         await self._db.refresh(session)
         return session
 
-    async def delete_session(self, session_id: str) -> None:
+    async def delete_session(self, session_id: str, user_id: str) -> None:
         """Permanently delete a session and all its messages/reports."""
-        session = await self.get_session(session_id)
+        session = await self.get_session(session_id, user_id)
         await self._db.delete(session)
         await self._db.flush()
         logger.info("Session deleted", session_id=session_id)
 
-    async def delete_all_sessions(self) -> None:
-        """Permanently delete all sessions."""
+    async def delete_all_sessions(self, user_id: str) -> None:
+        """Permanently delete all sessions for a user."""
         from sqlalchemy import delete
-        await self._db.execute(delete(SessionModel))
+        await self._db.execute(delete(SessionModel).where(SessionModel.user_id == user_id))
         await self._db.flush()
-        logger.info("All sessions deleted")
+        logger.info("All sessions deleted for user", user_id=user_id)

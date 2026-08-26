@@ -10,8 +10,12 @@ Flow:
 import asyncio
 import json
 import random
+import jwt
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 from loguru import logger
+
+from config.settings import get_settings
+from core.security import ALGORITHM
 
 from agents.orchestrator import AgentOrchestrator
 from api.websocket.connection_manager import manager
@@ -49,6 +53,22 @@ async def coaching_websocket(websocket: WebSocket, session_id: str) -> None:
 
     Server responds with JSON matching WebSocketOutgoing schema.
     """
+    token = websocket.query_params.get("token")
+    if not token:
+        await websocket.close(code=1008, reason="Missing token")
+        return
+        
+    settings = get_settings()
+    try:
+        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
+        user_id = payload.get("id")
+        if not user_id:
+            await websocket.close(code=1008, reason="Invalid token")
+            return
+    except Exception:
+        await websocket.close(code=1008, reason="Invalid token")
+        return
+
     await manager.connect(websocket, session_id)
 
     orchestrator = _get_orchestrator()
@@ -67,7 +87,13 @@ async def coaching_websocket(websocket: WebSocket, session_id: str) -> None:
         # Simulator auto-start check: generate first customer message if history is empty
         async with AsyncSessionLocal() as db_start:
             session_svc = SessionService(db_start)
-            session = await session_svc.get_session(session_id)
+            try:
+                session = await session_svc.get_session(session_id, user_id)
+            except Exception as e:
+                await manager.send_json({"type": "error", "error": str(e)}, websocket)
+                manager.disconnect(websocket, session_id)
+                return
+
             if session.mode == "simulator":
                 message_svc = MessageService(db_start)
                 messages = await message_svc.get_session_messages(session_id)
@@ -174,9 +200,9 @@ async def coaching_websocket(websocket: WebSocket, session_id: str) -> None:
                 session_svc = SessionService(db)
                 message_svc = MessageService(db)
 
-                # Validate session exists
+                # Validate session exists and belongs to user
                 try:
-                    session = await session_svc.get_session(session_id)
+                    session = await session_svc.get_session(session_id, user_id)
                 except Exception as e:
                     await manager.send_json(
                         {"type": "error", "error": str(e)}, websocket

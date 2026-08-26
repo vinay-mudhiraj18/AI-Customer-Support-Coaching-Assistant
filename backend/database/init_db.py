@@ -18,14 +18,15 @@ from models.session_model import SessionModel  # noqa: F401
 from models.message_model import MessageModel  # noqa: F401
 from models.report_model import ReportModel  # noqa: F401
 from models.knowledge_file_model import KnowledgeFileModel  # noqa: F401
+from models.user_model import UserModel  # noqa: F401
 
 
 async def create_tables() -> None:
-    """Drop and recreate all tables from ORM metadata."""
+    """Create all tables in the database."""
+    logger.info("Creating database tables if they do not exist...")
     async with engine.begin() as conn:
-        logger.info("Creating database tables...")
         await conn.run_sync(Base.metadata.create_all)
-        logger.success("Database tables created successfully.")
+    logger.success("Database tables created successfully.")
 
 
 async def seed_sample_knowledge(db: AsyncSession) -> None:

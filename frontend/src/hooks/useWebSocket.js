@@ -12,7 +12,8 @@ export function useWebSocket(sessionId) {
 
   const connect = useCallback(() => {
     if (!sessionId) return
-    const url = `${WS_BASE_URL}/ws/coaching/${sessionId}`
+    const token = localStorage.getItem('token')
+    const url = `${WS_BASE_URL}/ws/coaching/${sessionId}${token ? `?token=${token}` : ''}`
 
     ws.current = new WebSocket(url)
 

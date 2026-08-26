@@ -383,7 +383,79 @@ Stats aggregated on Dashboard
 
 ---
 
-## 19. Screenshots Section
+## 19. Detailed Frontend Pages & User Experience
+
+This section provides a comprehensive breakdown of the frontend React pages, their look, functionality, and features.
+
+### 1. Landing Page (`/`)
+- **Look & Feel:** A premium, dark-mode aesthetic (deep slate/black background `#0E0F13`) accented with vibrant purple (`#A855F7`). Features a large, centered hero section with dynamic typography.
+- **Functionality:** The entry point to the application. It pitches the core value of real-time coaching and provides immediate access to start a session.
+- **Features:** 
+  - Responsive hero banner with a clear Call to Action (CTA).
+  - Three distinct mode selection cards (Simulator, Manual, Replay) that route directly to the configuration page with the chosen mode pre-selected.
+
+### 2. Dashboard (`/dashboard`)
+- **Look & Feel:** An analytical, data-rich view using dark glassmorphism. Uses Recharts to render vivid, colorful charts (teal, purple, copper) against a dark grid.
+- **Functionality:** The manager's high-level view. It aggregates performance metrics across all coaching sessions to track agent improvement and common issues.
+- **Features:**
+  - **Top KPI Cards:** Displays Average Overall Score, Total Sessions, Escalation Rate, and Average Duration.
+  - **Radar Chart:** Visualizes Average Competency Scores (Resolution, Communication, Empathy, Professionalism).
+  - **Bar Chart (Horizontal):** Shows the distribution of Common Intents Handled (e.g., Billing, Technical Support).
+  - **Line Chart:** Tracks the Overall Score Trend over time.
+  - **Loading State:** Features sleek skeleton loaders for smooth UX during data fetching.
+
+### 3. Session Configuration (`/configure`)
+- **Look & Feel:** A clean, focused form layout on a dark background. Uses rounded inputs and stylized, selectable buttons that glow purple when active.
+- **Functionality:** Allows the user (agent or manager) to set up the parameters for a new session before entering the live coaching console.
+- **Features:**
+  - **Mode Picker:** Toggle between Simulator, Manual, and Replay.
+  - **Simulator Options:** Dropdowns for Support Topic, Difficulty Level, and a visually engaging grid of Customer Personas (complete with emojis and descriptions).
+  - **Replay Options:** A drag-and-drop file upload zone for transcript files (.json, .csv, .txt, .pdf, .docx) with real-time parsing and validation.
+  - **Dynamic Validation:** The "Start Session" button remains disabled until all required fields for the chosen mode are valid.
+
+### 4. Coaching Console (`/console/:sessionId`)
+- **Look & Feel:** The core workspace. A dense, two-panel layout optimized for live, fast-paced monitoring. The top bar contains real-time stat trackers. The left panel is the conversational feed, and the right is the AI Coaching sidebar.
+- **Functionality:** The live interface where agents receive sub-second AI assistance, intent tracking, and RAG-powered knowledge during an active chat.
+- **Features:**
+  - **Live Session Stats Bar:** Displays Current Intent, color-coded Sentiment, Message Count, and a live Duration timer.
+  - **Simulator Controls:** If in Simulator mode, agents can change the scenario, force a "Send Customer Reply", or "Restart Simulation".
+  - **Conversation Panel:** Renders customer and agent chat bubbles. Handles text input for manual mode or auto-play fast-forwarding for replay mode.
+  - **Coach Panel (Right Sidebar):** 
+    - **Intent Analysis:** Frustration level (0-10) and detected emotions.
+    - **Knowledge Base Results:** Relevant snippets and policies retrieved via RAG.
+    - **Suggested Response:** AI-generated, empathetic replies that the agent can read or inject.
+    - **Escalation Warnings:** Visual alerts if the risk level spikes.
+  - **Replay Controls:** A floating bottom widget with play/pause, next/prev, speed toggle (1x/2x), and progress counter for reviewing past sessions step-by-step.
+
+### 5. Report Page (`/report/:sessionId`)
+- **Look & Feel:** A stark contrast to the rest of the app. It uses a **light theme** (slate-50 background, white cards, dark slate text) to resemble a professional, printable document or executive summary. Uses emerald greens, ambers, and reds for clear scoring feedback.
+- **Functionality:** The post-mortem analysis of a completed session. Provides a deep dive into how the agent performed and what they can improve.
+- **Features:**
+  - **Overall Performance Card:** A large circular progress indicator showing the final score out of 100.
+  - **Customer Sentiment Journey:** A detailed LineChart tracking sentiment score over the conversation turns, highlighting when frustration peaked and when recovery began.
+  - **Agent Performance Summary:** Explicitly lists Strengths (green checks) and Areas for Improvement (amber warnings).
+  - **Personalized Coaching:** Specific, actionable recommendations showing Observation, Why it matters, and a Suggested approach/example.
+  - **Conversation Highlights:** Excerpts key turns where escalation risk peaked, showing the exact exchange and the AI's evaluation.
+  - **Export:** "Download Report" button to export the JSON payload.
+
+### 6. History Page (`/history`)
+- **Look & Feel:** A straightforward, list-based view with a dark theme. Each row represents a past session with subtle hover effects.
+- **Functionality:** Allows users to view, manage, and resume past or active sessions.
+- **Features:**
+  - **Session List:** Displays title, mode, date/time, topic, and status (e.g., Active).
+  - **Actions:** Quick links to "Resume" active sessions, "View Report" for completed ones, and "Delete" capabilities.
+
+### 7. Knowledge Base (`/knowledge`)
+- **Look & Feel:** A dark-themed data table layout with a prominent modal for uploads. Status chips use distinct colors (teal for Indexed, amber for Indexing, copper for Error).
+- **Functionality:** Manages the documents used by the Vector RAG system (ChromaDB) for the Knowledge Agent.
+- **Features:**
+  - **Document List:** Table showing Filename, Chunk count, Date Added, and indexing Status.
+  - **Upload Modal:** A drag-and-drop zone for uploading .pdf, .txt, and .docx files (up to 20MB). Features a real-time upload and indexing progress bar.
+  - **Empty State:** A guided prompt to upload the first document if the list is empty.
+
+---
+
+## 20. Screenshots Section
 
 *(Placeholders for project submission)*
 
@@ -397,7 +469,7 @@ Stats aggregated on Dashboard
 
 ---
 
-## 20. README & Setup Improvements
+## 21. README & Setup Improvements
 
 ### Requirements
 - Python 3.11+

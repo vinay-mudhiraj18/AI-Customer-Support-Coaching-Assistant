@@ -25,7 +25,7 @@ class ReportService:
         self._db = db
         self._summary_agent = SummaryAgent()
 
-    async def generate_report(self, session_id: str) -> ReportModel:
+    async def generate_report(self, session_id: str, user_id: str) -> ReportModel:
         """
         Generate and persist the coaching report for a session.
 
@@ -37,7 +37,7 @@ class ReportService:
         """
         # Load session
         session_result = await self._db.execute(
-            select(SessionModel).where(SessionModel.id == session_id)
+            select(SessionModel).where(SessionModel.id == session_id, SessionModel.user_id == user_id)
         )
         session = session_result.scalar_one_or_none()
         if not session:
@@ -120,19 +120,25 @@ class ReportService:
         )
         return report
 
-    async def get_report(self, session_id: str) -> ReportModel:
+    async def get_report(self, session_id: str, user_id: str) -> ReportModel:
         """Retrieve an existing report by session ID."""
         result = await self._db.execute(
-            select(ReportModel).where(ReportModel.session_id == session_id)
+            select(ReportModel)
+            .join(SessionModel)
+            .where(ReportModel.session_id == session_id, SessionModel.user_id == user_id)
         )
         report = result.scalar_one_or_none()
         if not report:
             raise ReportNotFoundException(session_id)
         return report
 
-    async def get_analytics(self) -> dict:
-        """Aggregate metrics across all reports for the dashboard."""
-        result = await self._db.execute(select(ReportModel))
+    async def get_analytics(self, user_id: str) -> dict:
+        """Aggregate metrics across all reports for the dashboard for a specific user."""
+        result = await self._db.execute(
+            select(ReportModel)
+            .join(SessionModel)
+            .where(SessionModel.user_id == user_id)
+        )
         reports = result.scalars().all()
         
         total_sessions = len(reports)

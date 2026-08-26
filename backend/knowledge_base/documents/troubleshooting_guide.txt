@@ -1,0 +1,47 @@
+TROUBLESHOOTING GUIDE — TechCorp
+
+ISSUE: Cannot log in to my account
+SOLUTION:
+1. Ensure you are using the correct email address associated with your account.
+2. Try resetting your password via the "Forgot Password" link.
+3. Clear your browser cache and cookies, then try again.
+4. Disable browser extensions that may block login.
+5. Try a different browser or incognito mode.
+6. If the issue persists, contact support with your email and a screenshot of the error.
+
+ISSUE: App is loading slowly or freezing
+SOLUTION:
+1. Check your internet connection speed at speedtest.net.
+2. Clear browser cache: Settings > Privacy > Clear Browsing Data.
+3. Close other tabs and applications to free memory.
+4. Disable browser extensions one by one to identify conflicts.
+5. Try the mobile app if using web, or vice versa.
+
+ISSUE: I am not receiving email notifications
+SOLUTION:
+1. Check your spam/junk folder and mark our emails as "Not Spam".
+2. Verify your email address is correct under Settings > Profile.
+3. Check notification settings under Settings > Notifications.
+4. Add noreply@techcorp.com to your email whitelist.
+
+ISSUE: Payment was charged but account not upgraded
+SOLUTION:
+1. Wait 10 minutes and refresh your account page.
+2. Check Settings > Billing for your current plan status.
+3. Log out and log back in to force a session refresh.
+4. Contact support with your payment receipt and we will resolve within 1 hour.
+
+ISSUE: Data is missing from my account
+SOLUTION:
+1. Check if you are logged into the correct account.
+2. Verify the date range filter in your dashboard.
+3. If data disappeared after a plan change, contact support immediately.
+4. We maintain 30-day backups and can restore lost data in most cases.
+
+ISSUE: API integration not working
+SOLUTION:
+1. Verify your API key is valid and has not expired under Settings > API.
+2. Check that you are using the correct base URL: api.techcorp.com/v2
+3. Ensure your request includes the Authorization header: Bearer YOUR_API_KEY
+4. Check our API status page at status.techcorp.com for outages.
+5. Review our API documentation at docs.techcorp.com for correct request format.

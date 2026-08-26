@@ -119,6 +119,43 @@ class EscalationOutput(BaseModel):
     time_to_escalation_estimate: Optional[str] = None
 
 
+# ─── Unified Agent ────────────────────────────────────────────────────────────
+
+class UnifiedCoachingOutput(BaseModel):
+    """Output schema for the Unified Agent combining Intent, Escalation, and Coaching."""
+    
+    # Intent/Sentiment Fields
+    intent: str = Field(..., description="Primary intent of the customer message")
+    secondary_intent: Optional[str] = Field(None)
+    emotion: str = Field(..., description="Detected emotion (e.g., frustrated, happy)")
+    frustration_level: int = Field(..., ge=0, le=10, description="Frustration level 0-10")
+    sentiment_score: float = Field(..., ge=-1.0, le=1.0, description="Sentiment from -1 (negative) to +1 (positive)")
+    sentiment_label: str = Field(..., description="positive / neutral / negative")
+    sentiment_trend: str = Field(..., description="improving / stable / declining")
+    key_phrases: List[str] = Field(default_factory=list)
+    urgency: str = Field(..., description="low / medium / high / critical")
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    
+    # Escalation Fields
+    escalation_risk: float = Field(..., ge=0.0, le=1.0, description="Probability 0.0–1.0")
+    risk_level: str = Field(..., description="low / medium / high / critical")
+    reasons: List[str] = Field(default_factory=list)
+    recommended_action: str = Field(..., description="continue / monitor / escalate / transfer_to_manager")
+    escalation_triggers: List[str] = Field(default_factory=list)
+    time_to_escalation_estimate: Optional[str] = None
+    
+    # Coaching Fields
+    suggested_response: str = Field(..., description="Best response for the agent to send")
+    communication_tips: List[str] = Field(default_factory=list)
+    tone_feedback: str = Field(..., description="Feedback on the agent's last message tone")
+    tone_score: float = Field(..., ge=0.0, le=10.0)
+    grammar_issues: List[str] = Field(default_factory=list)
+    empathy_rating: str = Field(..., description="low / medium / high")
+    professionalism_rating: str = Field(..., description="low / medium / high")
+    do_nots: List[str] = Field(default_factory=list, description="What to avoid saying")
+    next_best_action: str = Field(..., description="Next best action for the agent to take")
+
+
 # ─── Simulator Agent ──────────────────────────────────────────────────────────
 
 class SimulatorOutput(BaseModel):

@@ -24,6 +24,7 @@ from core.logging_config import setup_logging
 from database.init_db import init_db
 
 # Routers
+from api.routers.auth import router as auth_router
 from api.routers.sessions import router as sessions_router
 from api.routers.messages import router as messages_router
 from api.routers.reports import router as reports_router
@@ -119,6 +120,7 @@ def create_application() -> FastAPI:
     # ── Routers ─────────────────────────────────────────────────────────────
     API_PREFIX = "/api/v1"
 
+    app.include_router(auth_router, prefix=API_PREFIX)
     app.include_router(sessions_router, prefix=API_PREFIX, tags=["Sessions"])
     app.include_router(messages_router, prefix=API_PREFIX, tags=["Messages"])
     app.include_router(reports_router, prefix=API_PREFIX, tags=["Reports"])
@@ -162,4 +164,3 @@ if __name__ == "__main__":
         reload=settings.debug,
     )
 # Force reload to pick up new .env settings
-

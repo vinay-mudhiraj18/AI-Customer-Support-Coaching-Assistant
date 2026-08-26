@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime
 from typing import List, Optional
 
-from sqlalchemy import String, Text, DateTime, Enum as SAEnum, func
+from sqlalchemy import String, Text, DateTime, ForeignKey, Enum as SAEnum, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base import Base
@@ -35,6 +35,7 @@ class SessionModel(Base):
         SAEnum("simulator", "manual", "replay", name="session_mode"),
         nullable=False,
     )
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id"), nullable=False)
     status: Mapped[str] = mapped_column(
         SAEnum("active", "closed", "paused", name="session_status"),
         nullable=False,
@@ -74,6 +75,9 @@ class SessionModel(Base):
         back_populates="session",
         uselist=False,
         cascade="all, delete-orphan",
+    )
+    user: Mapped["UserModel"] = relationship(  # type: ignore[name-defined]
+        "UserModel"
     )
 
     def __repr__(self) -> str:

@@ -1,0 +1,32 @@
+SHIPPING & DELIVERY POLICY — TechCorp
+
+DIGITAL PRODUCTS
+All TechCorp products are digital and delivered instantly upon purchase confirmation. No physical shipping applies.
+
+INVOICE & RECEIPT DELIVERY
+- Digital invoices are sent to your registered email within 5 minutes of purchase.
+- Duplicate invoices can be downloaded from Settings > Billing > Invoice History.
+
+ACCOUNT ACTIVATION
+- New accounts are activated instantly after email verification.
+- Enterprise accounts may require up to 24 hours for full provisioning.
+
+INTERNATIONAL CUSTOMERS
+- Our platform is available in 150+ countries.
+- Pricing is displayed in USD. Currency conversion is handled by your payment provider.
+- VAT/GST may apply depending on your country. The applicable tax will be shown at checkout.
+
+SERVICE LEVEL AGREEMENT (SLA)
+- Starter Plan: 99.5% uptime guarantee
+- Professional Plan: 99.9% uptime guarantee
+- Enterprise Plan: 99.99% uptime guarantee with dedicated support
+
+DOWNTIME COMPENSATION
+If we fail to meet SLA targets, eligible customers receive service credits:
+- Each hour of downtime beyond SLA = 1 day of service credit
+- Credits are applied automatically to the next billing cycle
+- Maximum credit per month is limited to 30 days of service
+
+CONTACT
+For billing and delivery questions: billing@techcorp.com
+For technical issues: support@techcorp.com

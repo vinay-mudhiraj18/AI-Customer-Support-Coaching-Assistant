@@ -124,7 +124,7 @@ const MOCK_MESSAGES = [
 ]
 
 /* Speed settings: ms delay between replayed messages in auto-play */
-const SPEED_DELAYS = { '1x': 2000, '2x': 1000 }
+const SPEED_DELAYS = { '1x': 300, '2x': 0 }
 
 export default function CoachingConsole() {
   const { sessionId } = useParams()
