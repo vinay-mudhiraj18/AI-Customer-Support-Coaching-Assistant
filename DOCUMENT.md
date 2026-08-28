@@ -67,7 +67,7 @@ Customer support operations face several critical challenges:
 graph TD
     Client[React/Vite Frontend]
     
-    subapi[REST APIs (Auth, Sessions, RAG)]
+    subapi["REST APIs (Auth, Sessions, RAG)"]
     subws[WebSocket Connection]
     
     Backend[FastAPI Backend]
