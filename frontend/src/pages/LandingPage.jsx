@@ -32,7 +32,7 @@ export default function LandingPage() {
         </h1>
 
         <p className="text-base text-ink-secondary leading-relaxed mb-10 max-w-lg">
-          AI-CSCA watches every customer message and instantly surfaces intent, sentiment,
+          The AI-Powered Assistant watches every customer message and instantly surfaces intent, sentiment,
           suggested replies, knowledge articles, and escalation risk — all in one quiet sidebar.
         </p>
 

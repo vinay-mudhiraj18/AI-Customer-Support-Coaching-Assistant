@@ -1,4 +1,4 @@
-# AI Customer Support Coaching Assistant (AI-CSCA)
+# Development of AI-Powered Customer Support Assistant with Live Response Guidance
 **Official Technical Documentation**
 
 ---
